@@ -1,3 +1,7 @@
+v1.9.34
+- Added FR1 reader variant config bit NUR_VARIANT_FR1_READER (NUR-157)
+- Added struct NUR_VARIANT_INFO8 with fr1reader field; NurApiSetVariantInfoEx now takes NUR_VARIANT_INFO8
+
 v1.9.32
 - Added Gen2X (NUR-122)
 - Update module types and chip versions
