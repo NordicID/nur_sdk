@@ -15,7 +15,7 @@ repositories {
     maven { url = uri('https://raw.githubusercontent.com/NordicID/nur_sdk/master/java/maven') }
 }
 dependencies {
-    implementation 'com.nordicid:nurapi:1.12.0'
+    implementation 'com.nordicid:nurapi:1.12.1'
 }
 ```
 
