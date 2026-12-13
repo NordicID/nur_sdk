@@ -1,0 +1,80 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.nordicid",
+    "module": "nurapi",
+    "version": "1.12.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "nurapi-1.12.1.jar",
+          "url": "nurapi-1.12.1.jar",
+          "size": 343167,
+          "sha512": "b9bd0b7d8d73668d066c9b1e3b288c82a17e6ef9cfc9e92532853cdeb1fad629c1cdb0aec30ddad359a83d75d3b0541b891a8b73a749d8690f1dfea179be08bf",
+          "sha256": "4158ae349a558bc2f7debc7b0b02f69e06a2de9f652deb789232c640cd74571e",
+          "sha1": "a089616ee6011705b3523842780aa54fd1184c34",
+          "md5": "affc52dc49d43c5c0e51daed46d24732"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "nurapi-1.12.1.jar",
+          "url": "nurapi-1.12.1.jar",
+          "size": 343167,
+          "sha512": "b9bd0b7d8d73668d066c9b1e3b288c82a17e6ef9cfc9e92532853cdeb1fad629c1cdb0aec30ddad359a83d75d3b0541b891a8b73a749d8690f1dfea179be08bf",
+          "sha256": "4158ae349a558bc2f7debc7b0b02f69e06a2de9f652deb789232c640cd74571e",
+          "sha1": "a089616ee6011705b3523842780aa54fd1184c34",
+          "md5": "affc52dc49d43c5c0e51daed46d24732"
+        }
+      ]
+    },
+    {
+      "name": "javadocElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "nurapi-1.12.1-javadoc.jar",
+          "url": "nurapi-1.12.1-javadoc.jar",
+          "size": 1000427,
+          "sha512": "648a2b946fad3568d9052bc46cca7a54dfa719e8a00d5970dc7b9cb5c5e5ea2ab809486c4fa82c8e31cc5bff4dbf3ad10908a3edcea7b60e984108668cf8cbd4",
+          "sha256": "01dbf4a32a5794ab6855caaf7e3de6213c1b5fffdae8a960b90b8601509db187",
+          "sha1": "4931687b436213feada4eec22472fd8c6d4012b3",
+          "md5": "5362d1276f4fd7f536f1b1e16df5d549"
+        }
+      ]
+    }
+  ]
+}

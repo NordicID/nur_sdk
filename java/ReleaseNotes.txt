@@ -1,3 +1,18 @@
+v1.12.1
+Fixes from writing the guide, https://nordicid.github.io/nur_nurapi_java/.
+
+Behaviour changes
+- Firmware files with a NUR header: a file with a wrong checksum is now rejected before programming (NurApiErrors.FILE_INVALID). Before, the checksum test accepted every file. Files without this header are not affected.
+- AccessoryExtension.setNurApi() now moves the accessory event listener to the new NurApi object. It replaces a listener that was set there with setAccessoryEventListener().
+
+Fixes
+- isAntennaEnabled() always returned false for antenna IDs 4-31.
+- NurTag.getDataString() kept the data of the first read when the tag storage updated a tag. It now always matches getIrData().
+- new AccessoryExtension(null) threw NullPointerException. An AccessoryExtension that got its NurApi object from setNurApi() received no barcode or sensor events.
+
+Documentation
+- Block permalock (setBlockPermaLock*, getBlockPermaLock*, NurRespPermalock, NurCmdBlockPermaLock): the address and range count groups of 16 blocks, and the lowest bit of a lock word is the first block of the group. The old text said blocks. Check code that uses these methods: a block permalock cannot be undone.
+
 v1.12.0
 Protocol and documentation audit against the NUR firmware protocol spec.
 
