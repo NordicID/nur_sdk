@@ -1,3 +1,60 @@
+v1.12.0
+Protocol and documentation audit against the NUR firmware protocol spec.
+
+Behaviour changes (for the first three: recompile code that uses these constants; Java inlines them, so code built against an older jar keeps the old values)
+- RXSENS_NOMINAL is now 0 and RXSENS_LOW 1, as in the firmware. Before, setSetupRxSensitivity(RXSENS_LOW) set nominal sensitivity and the other way round.
+- NurApiErrors.PARAMETER_MISMATCH is now 0x07 as in the firmware; it was 0x08, the same as HW_MISMATCH.
+- REGIONID_LAST is now 27 (Singapore 2).
+- NurCmd keeps the flags given to its constructor and sends them in the packet header. A subclass outside this library that passed a non-zero second argument now sends those header flags.
+- The deprecated NurCmdNxpEasAlarm(boolean) constructor now sends command 0x54, so its getCommand() is 0x54.
+
+Fixes
+- getBaudrate() set the baudrate to 115200 (one byte 0) instead of reading it.
+- Firmware update retries: NurCmdPageWrite encoded the caller's page buffer in place, so a retried page write could be flashed scrambled.
+- setModuleSetup() with a value the module rejects (INVALID_PARAMETER): every later field was misread into the caller's NurSetup. Fields the firmware does not know are no longer read from past the reply.
+- getModuleSetup(flags) for fields not yet cached always timed out (16 s): the reply was dropped as out of sync because the check compared the packet header flags with the setup flags.
+- stopInventoryExtendedStream() always threw (the firmware rejected its request) and left the local stream state set. startInventoryExtendedStream() without parameters ran one inventory instead of restarting the stream; it now also sets isInventoryExtendedStreamRunning(). The last parameters are kept after a stop, so a restarted stream is restored after a module reboot.
+- Permalock status: the u32 start address was read as one byte, so the lock words were wrong. NurRespPermalock.wasOk is also true after a successful write.
+- gen2v2ReadBuffer() always threw NullPointerException (it set the Authenticate sub-command).
+- nxpStartAlarmStream() / nxpStopAlarmStream() sent the single-check command 0x52 with data, which current firmware rejects; they now use NUR_NXPCMD_EASALARMSTREAM (0x54, new class NurCmdNxpEasAlarmStream). NurEventNxpAlarm.stopped is now set by the end-of-stream notification, in both the NUR2/NUR3 and the L2 form.
+- setGPIOStatus(mask, state) set only the lowest pin when the mask selected several.
+- getDiagReport(flags) never sent the flags, so DIAG_GETREPORT_RESET_STATS had no effect.
+- getReflectedPower(frequency) / getReflectedPowerF(frequency) never sent the frequency and always measured the middle channel.
+- scanSingleTag() returned RSSI unsigned (-56 dBm as 200).
+- customExchange() returned null when the tag answered only its handle (rxStripHandle).
+- Monza 4QT read: reduce was always false and publicMemory was true when either QT bit was set.
+- Single-band antenna tune (tuneAntenna(antenna, band, ...), tuneEUBand(), tuneFCCBands()) read the NUR2/NUR3 reply 4 bytes off. The L2 reply, which starts with the antenna, is read as before.
+- fetchTagAt() with metadata threw on records over 127 bytes (long EPC with inventory read data).
+- getReaderInfo() read maxAntennas past the payload on firmware that does not send it; it now stays -1. NurRespReaderInfo.szResponse is now the reply length (payload + 2) instead of the receive buffer size.
+- MCU architecture check read the u32 ID as 16 bits; firmware-update logs printed IDs with a broken format string.
+- setCustomHopTable / setCustomHopTableEx: a rejected table surfaced as a timeout instead of INVALID_PARAMETER.
+- NurCmdContCarrier sent 0x71 (page write) instead of 0x61 (NUR_CMD_CONTCARR).
+- NurCmdBlockPermaLock with a 1-bit selection mask, NurCmdBlockWriteEx and NurCmdWLAN threw ArrayIndexOutOfBoundsException on send. NurCmdWLAN can now build its ENABLE, SCAN_ENABLE and DEL_PROFILE requests.
+- NurCmdReadRegister: new constructor taking the register number; the reply is parsed as the value only.
+- traceTag(): the reply parser no longer tests the packet header flags (no behaviour change).
+
+Added
+- Region IDs 20-27: Bahrain, Taiwan, South Africa, Indonesia, EU upper, Israel 2, Chile, Singapore 2.
+- Module setup field toSleepTime: SETUP_TO_SLEEP_TIME, NurSetup.toSleepTime, getSetupToSleepTime() / setSetupToSleepTime(). getSetupToSleepTime() returns 0 when the module does not report the field. It is not part of SETUP_ALL and not saved by saveSetupFile / loadSetupFile; select the flag explicitly.
+- Device capabilities: DC_SLEEP, DC_PHASEDIFF (hasSleep(), hasPhaseDiff()), chip versions R2000D, E310, E510, E710, E910, NUR3 module types 7-14 (named by getModuleType()).
+- RF profiles RFPROFILE_HIGHSPEED_2, RFPROFILE_FAST, RFPROFILE_AUTOSET (NUR3).
+- Auto period constants with the firmware names AUTOPER_1000MS, AUTOPER_500MS, AUTOPER_100MS and AUTOPER_FORCE_1000MS/500MS/100MS.
+- Operation flags OPFLAGS_EN_NXP_BID, OPFLAGS_EN_IR_MEM_OVERRUN, OPFLAGS_EN_PHASE_DIFF, OPFLAGS_EN_TUNEEVENTS (firmware name for OPFLAGS_TUNE_EVENT).
+- NurEventFrequencyHop.frequency (kHz).
+- Javadoc for the Gen2X API, all NurApi members, NurResp* / NurEvent* classes and every NurCmd* class header. ./gradlew build now fails on broken Javadoc. Unit tests check request and response layouts, command IDs and error codes against the firmware spec.
+
+Deprecated
+- AUTOPER_25 / AUTOPER_33 / AUTOPER_50 (same values as AUTOPER_1000MS / 500MS / 100MS; their docs had the pause times the wrong way round).
+- Commands current NUR2/NUR3 firmware does not implement (they still work on older modules): reset(), readCustomTag* / writeCustomTag* / blockWriteCustomTag* (use customExchange), NurCmdReset, NurCmdCustomReadTag, NurCmdCustomWriteTag, NurCmdCustomBlockWriteTag, NurCmdRfSettings, NurCmdReadAll. Ethernet/WLAN and L2-only commands (EthConfig, WLAN, BlockErase, EpcEnum) are documented as device-specific instead.
+- NurCmdTagTracking (not functional; tag tracking is not supported by this library).
+- NurCmdReadRegister() without a register number.
+- NurCmdNxpEasAlarm(boolean) (use NurCmdNxpEasAlarmStream).
+
+v1.11.0
+- Add gen2x support
+- Migrate to semantic versioning
+- Add support for gradle build system
+
 v1.10.2.0
 - Fixed page reading with SAM4-based modules
 - Fixed page reading verification after page writing
