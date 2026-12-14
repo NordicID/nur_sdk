@@ -1,0 +1,9 @@
+v1.0.0
+First version as a library. The class comes from the nur_sample_java repository.
+
+Changes from the version in nur_sample_java
+- The package is now com.nordicid.nurapi.transport.tcp. Change the import of NurApiSocketTransport.
+- NurApiSocketServer is not included; it is no longer supported. The members of NurApiSocketTransport that only the server used are removed: the constructor with a Socket, and setClientInfo().
+- Nothing is printed to the console. Before, a normal disconnect could print a stack trace.
+- connect() closes the socket when it fails, and its exception says why. NurApi.connect() does not pass that exception on.
+- Packets are sent without delay (TCP_NODELAY).

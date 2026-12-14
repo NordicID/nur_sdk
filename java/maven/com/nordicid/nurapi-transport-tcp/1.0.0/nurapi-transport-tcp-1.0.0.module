@@ -1,0 +1,98 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.nordicid",
+    "module": "nurapi-transport-tcp",
+    "version": "1.0.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "com.nordicid",
+          "module": "nurapi",
+          "version": {
+            "requires": "1.12.1"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "nurapi-transport-tcp-1.0.0.jar",
+          "url": "nurapi-transport-tcp-1.0.0.jar",
+          "size": 3658,
+          "sha512": "7ac43d810a25ddfe39ce716e9518e52c1cf3d470d686a3be85a8ae221780f001f4491cdb29abca1d9b9044839ada1366fdd5e04eb96790814033c89264a71b62",
+          "sha256": "6ed860307cae4bf31028d6f9386a19b241eb6c6f22542f63962948cfe53f4cd5",
+          "sha1": "40a3a50452c0da2f232bae22329dc940dbe66a14",
+          "md5": "301ac443652965e83647c6c403a56d6b"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "com.nordicid",
+          "module": "nurapi",
+          "version": {
+            "requires": "1.12.1"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "nurapi-transport-tcp-1.0.0.jar",
+          "url": "nurapi-transport-tcp-1.0.0.jar",
+          "size": 3658,
+          "sha512": "7ac43d810a25ddfe39ce716e9518e52c1cf3d470d686a3be85a8ae221780f001f4491cdb29abca1d9b9044839ada1366fdd5e04eb96790814033c89264a71b62",
+          "sha256": "6ed860307cae4bf31028d6f9386a19b241eb6c6f22542f63962948cfe53f4cd5",
+          "sha1": "40a3a50452c0da2f232bae22329dc940dbe66a14",
+          "md5": "301ac443652965e83647c6c403a56d6b"
+        }
+      ]
+    },
+    {
+      "name": "javadocElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "nurapi-transport-tcp-1.0.0-javadoc.jar",
+          "url": "nurapi-transport-tcp-1.0.0-javadoc.jar",
+          "size": 81846,
+          "sha512": "3aa8bba91fd335e064fbded991536380d8b74c213778562f08cdfbb9562a267ffb2a056c0620472b1e795bbda6ceb646d0fbde42374aa7291fca85ca3e96ff9d",
+          "sha256": "99bdf79122e9dcdc529e4116c813f7298569cdd150c2fc54e172a97bfb624ca9",
+          "sha1": "a8bb667fa7ab3bd09e505a1732e521f2cb891928",
+          "md5": "615fda1b36745ce057268c9ec444ac58"
+        }
+      ]
+    }
+  ]
+}
