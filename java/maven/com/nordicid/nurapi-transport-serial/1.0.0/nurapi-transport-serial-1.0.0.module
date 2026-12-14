@@ -1,0 +1,105 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.nordicid",
+    "module": "nurapi-transport-serial",
+    "version": "1.0.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "com.nordicid",
+          "module": "nurapi",
+          "version": {
+            "requires": "1.12.1"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "nurapi-transport-serial-1.0.0.jar",
+          "url": "nurapi-transport-serial-1.0.0.jar",
+          "size": 6944,
+          "sha512": "62c08bc9614edb3c173cda3786ec5f9a4509cc44683709d45a57c428e25700c15fd4ef0407381fe79cbb567b7181fe700b9491909d0d3acce7baa7ffa41552c9",
+          "sha256": "af5b31530a73d8d696f20afa726507de1588a2e9ab0741b3b03e9a25f8a8851c",
+          "sha1": "8713514420f8bc1ad3f901e09a8957efea5dfcf3",
+          "md5": "48595144113624e4fcbdec9dfb83a6e9"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "com.fazecast",
+          "module": "jSerialComm",
+          "version": {
+            "requires": "2.11.4"
+          }
+        },
+        {
+          "group": "com.nordicid",
+          "module": "nurapi",
+          "version": {
+            "requires": "1.12.1"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "nurapi-transport-serial-1.0.0.jar",
+          "url": "nurapi-transport-serial-1.0.0.jar",
+          "size": 6944,
+          "sha512": "62c08bc9614edb3c173cda3786ec5f9a4509cc44683709d45a57c428e25700c15fd4ef0407381fe79cbb567b7181fe700b9491909d0d3acce7baa7ffa41552c9",
+          "sha256": "af5b31530a73d8d696f20afa726507de1588a2e9ab0741b3b03e9a25f8a8851c",
+          "sha1": "8713514420f8bc1ad3f901e09a8957efea5dfcf3",
+          "md5": "48595144113624e4fcbdec9dfb83a6e9"
+        }
+      ]
+    },
+    {
+      "name": "javadocElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "nurapi-transport-serial-1.0.0-javadoc.jar",
+          "url": "nurapi-transport-serial-1.0.0-javadoc.jar",
+          "size": 82534,
+          "sha512": "f8c2098eb3d4bd0595e0780a1fb96abbc18d5bf045dc015e4d94eb0efb0c4372ab1dc19b302c6d3df2aa4189f65112d493162f0d59aae54087ea6e4794ce7091",
+          "sha256": "97a3878f2f268c927e565da46c1a1e28d38c9692449ff7588afe09509b43bb56",
+          "sha1": "e6e4ec4ea5a15c77223e8d12e84233f5d821c658",
+          "md5": "f4724a75207d3f4dfe09440818c1b8a0"
+        }
+      ]
+    }
+  ]
+}
