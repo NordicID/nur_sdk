@@ -1,3 +1,9 @@
+v1.12.2
+The TCP and serial transports are now libraries of their own, com.nordicid:nurapi-transport-tcp and com.nordicid:nurapi-transport-serial. They replace the transport sources in nur_sample_java. NurApi itself has no code changes.
+
+Documentation
+- The guide uses the new transport libraries. https://nordicid.github.io/nur_nurapi_java/ has the documentation of each library.
+
 v1.12.1
 Fixes from writing the guide, https://nordicid.github.io/nur_nurapi_java/.
 
