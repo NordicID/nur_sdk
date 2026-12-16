@@ -1,0 +1,98 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.nordicid",
+    "module": "nurapi-transport-ble",
+    "version": "0.8.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "com.nordicid",
+          "module": "nurapi",
+          "version": {
+            "requires": "1.12.1"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "nurapi-transport-ble-0.8.0.jar",
+          "url": "nurapi-transport-ble-0.8.0.jar",
+          "size": 147339,
+          "sha512": "194b1d51c98ebc0c128c8396a65ce3fc4f9424bf35d722211420d7abf979efc665f2010094a97001d3dc74ea63c4a8341fc15b5ebcf8f82fb9a39b10eb49b151",
+          "sha256": "8d5df28622f951508bda270df7a6d904c4cc79e7497f11b7ea3db0d1eaa17be1",
+          "sha1": "9cbbd2deebdf6617fabc45026475721a88224099",
+          "md5": "2baf7df821c12016dd1566bb17008b28"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "com.nordicid",
+          "module": "nurapi",
+          "version": {
+            "requires": "1.12.1"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "nurapi-transport-ble-0.8.0.jar",
+          "url": "nurapi-transport-ble-0.8.0.jar",
+          "size": 147339,
+          "sha512": "194b1d51c98ebc0c128c8396a65ce3fc4f9424bf35d722211420d7abf979efc665f2010094a97001d3dc74ea63c4a8341fc15b5ebcf8f82fb9a39b10eb49b151",
+          "sha256": "8d5df28622f951508bda270df7a6d904c4cc79e7497f11b7ea3db0d1eaa17be1",
+          "sha1": "9cbbd2deebdf6617fabc45026475721a88224099",
+          "md5": "2baf7df821c12016dd1566bb17008b28"
+        }
+      ]
+    },
+    {
+      "name": "javadocElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "nurapi-transport-ble-0.8.0-javadoc.jar",
+          "url": "nurapi-transport-ble-0.8.0-javadoc.jar",
+          "size": 85815,
+          "sha512": "4bb53971e0b8c92b9be5aba3483abe58c46a9a04cf7795d5fdd7af902ef90a207490650c77ad4bc55ee18b0877e940efecef33760b4c3114b1f84b6cb9ec4897",
+          "sha256": "a0e594a9d72315607ec534fb1f6adef893076f7979602600894dbdfc9d188a36",
+          "sha1": "9a934319acc63f8172eb80d5db7202d67d64033f",
+          "md5": "36caf338610e14dde2be34e45033a9f3"
+        }
+      ]
+    }
+  ]
+}
