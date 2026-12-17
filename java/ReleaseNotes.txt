@@ -1,3 +1,18 @@
+v1.13.0
+queryEthDevices() finds all network readers, and members that only old readers or the old socket server use are deprecated.
+
+Behaviour changes
+- queryEthDevices() now takes about 5 seconds. Before, it took about 3 to 5 seconds. The mDNS search listens for 2 seconds instead of 0.75, because it missed some readers. It searches from all network adapters at the same time.
+
+Fixes
+- queryEthDevices() found no readers with mDNS from a network adapter with an IPv4 address of 15 characters, such as 192.168.100.100.
+
+Deprecated
+- The members that only NurApiSocketServer used: NurApiListener.clientConnectedEvent() and clientDisconnectedEvent(), NurEventClientInfo and NurApi.DEFAULT_MAX_CLIENTS. That server is no longer supported, and the library never sends these events. A listener must still implement the two methods.
+- The commands that read and change the Ethernet configuration: getEthConfig(), setEthConfig(), setEthConfigBroadcast(), NurCmdGetEthConfig, NurCmdSetEthConfig, BC_GET_ETHCONFIG and BC_SET_ETHCONFIG. Only old Ethernet readers support them. queryEthDevices() and NurEthConfig are not deprecated.
+- beepBroadcast() and BC_BEEP. Only old Ethernet readers support them. beep() is not deprecated.
+- The WLAN commands: NurCmdWLAN, NurCmdWLANFile and NurCmdWLANProfile, with NurWLAN, NurWLANProfile, NurWLANStatus and MAX_WLAN_PROFILE_INDEX. Only old Ethernet/WLAN readers support them.
+
 v1.12.2
 The TCP and serial transports are now libraries of their own, com.nordicid:nurapi-transport-tcp and com.nordicid:nurapi-transport-serial. They replace the transport sources in nur_sample_java. NurApi itself has no code changes.
 
