@@ -9,12 +9,14 @@ This repository contains SDK files for NurApi different platforms.
 - [C/C++ SDK](native)
 - [C# .NET SDK](dotnet)
 - [JAVA SDK](java)
+- [TypeScript SDK](typescript)
 - [Embedded MCU](embedded)
 - For samples and docs, see corresponding platform folder.
 
 #### Community supported platforms
 These platforms are maintained by community members, we highly appreciate contributors
 - [Flutter](https://pub.dev/packages/nordic_id), Thanks [amorenew](https://github.com/amorenew)
+- [Expo (React Native)](https://www.npmjs.com/package/expo-nur-sdk), Android only, Thanks [ashleyww93](https://github.com/ashleyww93)
 
 ### Docs
 - docs folder contains general NUR related documentation
