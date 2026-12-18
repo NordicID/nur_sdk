@@ -1,0 +1,31 @@
+v6.2.0
+NiduLib reads its JSON with the Jackson it already bundles, updates EXA accessories over MCUmgr from desktop applications, and fixes many errors in validating and updating. The API is unchanged; one constant is new.
+
+Behaviour changes
+- An accessory without MCUmgr (an EXA31 or EXA51 with firmware older than 3, an EXA21 with firmware older than 5), which is updated with the old Nordic DFU, is no longer made READY by validate(). NiduLib finds this out by asking the accessory for MCUmgr, not by its version. Its item stays NOT_READY with lastError NiduLib.EXA_DFU_ERROR, and startUpdate() never sends it the MCUmgr commands, also when an application makes it READY. Event.VALIDATE is still sent for it.
+- UpdateInfo data with an error (a missing key, a value of the wrong type, broken JSON) gives INVALID_ZIP with a lastError that says why. Before, the items up to the error were loaded. This includes zips in the format of 2019, whose items have no fwinfo. A required_nidu_version that is not a whole number gives INVALID_ZIP instead of throwing NumberFormatException.
+- JSON syntax that the old parsers accepted and Jackson does not is rejected: unquoted values, '=' or '=>' instead of ':', ';' instead of ',', empty array elements, hexadecimal and octal numbers. In manifest.json this gives TARGET_NOTREADY. No update zip of Nordic ID uses them.
+- An update round in which NiduLib starts no item ends the update.
+
+Fixes
+- MCUmgr accessory updates (EXA81; EXA31 and EXA51 from firmware 3; EXA21 from firmware 5) failed in every desktop application with "NUR error!": the package manifest was not found unless the working directory was "/".
+- The RFID module of a reader without accessories, such as an FR1, could not be updated from a zip with accessory items, such as NIDLatestFW.zip: the validation failed as a whole.
+- validate() failed as a whole without setAccessoryExtension().
+- A failed, canceled or stalled MCUmgr upload went on to confirm and swap. It now fails the item; so does an accessory that does not answer after an erase or a restart, and a missing answer to the confirm command.
+- An application did not end after an MCUmgr accessory update: the upload thread was not a daemon thread and was never stopped.
+- EnsureMode() reported success when the reader never answered after a mode change, and failure when it answered in the last attempt.
+- After a mode change the application's System.out was replaced with the one NiduLib saw when it was created, and was not restored at all after an error.
+- Without a listener, a programming error became a NullPointerException out of startUpdate().
+- The secondary chip's programming error was reported with a wrong text.
+- ParseVersion() threw for versions with more than 4 parts or an empty part.
+- GetFwInfoString() returned part of the text for a missing key.
+- The zip lookup matched any name that contains the wanted one, looked inside nested zips, failed on names longer than 127 bytes and on large or damaged sizes, gave up at the first compressed entry, and read files written with a data descriptor as empty. It now finds the exact name and says why a file cannot be read.
+- abort() at the start of an item left the item in PRORAMMING, so the next startUpdate() skipped it.
+- Exactly 50 update items were rejected.
+- Reading the accessory version without a build number, and the bootloader slot, could throw ArrayIndexOutOfBoundsException.
+
+Build
+- gson and org.json are no longer needed: an application that adds NiduLib.jar by hand needs only NurApi. With Gradle or Maven nothing changes.
+- Built against NurApi 1.13.0. The application provides NurApi, as before.
+- The jar is named NiduLib-6.2.0.jar. A javadoc jar is published too.
+- sample-update-app, a JavaFX application in this repository, updates a reader with NiduLib. The command-line program NiduProg is deprecated and in tools/legacy.
