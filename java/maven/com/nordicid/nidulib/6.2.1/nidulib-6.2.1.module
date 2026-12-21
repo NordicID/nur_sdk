@@ -1,0 +1,80 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.nordicid",
+    "module": "nidulib",
+    "version": "6.2.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "nidulib-6.2.1.jar",
+          "url": "nidulib-6.2.1.jar",
+          "size": 2384959,
+          "sha512": "2e3e6c04ef0d21a4c8a74f27c815bcd5b3fffb689b7af14a9a0f0add238274b5d081d5301cbc4d8213f6fa808ede147f2ec4add5add1d153a269485fafad46b5",
+          "sha256": "b1e6400dd392ba18ce1a76e3a9542733d2788bad1b23ec66c3401dbecd55a494",
+          "sha1": "b03b2ece5abd06ef387c5412f9592e90f42733e8",
+          "md5": "de4b15822132f7ab4d71ba63a1c5d240"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "nidulib-6.2.1.jar",
+          "url": "nidulib-6.2.1.jar",
+          "size": 2384959,
+          "sha512": "2e3e6c04ef0d21a4c8a74f27c815bcd5b3fffb689b7af14a9a0f0add238274b5d081d5301cbc4d8213f6fa808ede147f2ec4add5add1d153a269485fafad46b5",
+          "sha256": "b1e6400dd392ba18ce1a76e3a9542733d2788bad1b23ec66c3401dbecd55a494",
+          "sha1": "b03b2ece5abd06ef387c5412f9592e90f42733e8",
+          "md5": "de4b15822132f7ab4d71ba63a1c5d240"
+        }
+      ]
+    },
+    {
+      "name": "javadocElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "nidulib-6.2.1-javadoc.jar",
+          "url": "nidulib-6.2.1-javadoc.jar",
+          "size": 620197,
+          "sha512": "1f93e4805aedad9f334fb3ae96f12a88c856e4e7a1574e9f5e82e75ea56f5eefc0fe74466e8235b3a5e02798b4cace9726994c193e854ffcd295e91d18f5c9fc",
+          "sha256": "39f4d56b092cde694b7fe4e706bf1bd6bfec55a4e75af546ee86f75430f4ffda",
+          "sha1": "daaa279a1d6aa169f0f8e16afffa58dfde045a76",
+          "md5": "e2e47f152e20153369181b4d57bd6f80"
+        }
+      ]
+    }
+  ]
+}

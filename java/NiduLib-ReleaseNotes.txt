@@ -1,3 +1,26 @@
+v6.2.1
+NiduLib reports errors that it hid before: in an update that was aborted or could not be validated again, in GetAvailableUpdates() and in loadZipFromFile(). NiduLib also has a docs site, and the Javadoc of its public API is written again. The API is unchanged.
+
+Behaviour changes
+- startUpdate() fails when the validation after an update round fails, such as when the reader no longer answers: it returns TARGET_NOTREADY, the status is UPDATE_ERROR, and getLastErrorText() says "Cannot validate the reader after an update round". Before, the update ended as UPTODATE with NONE, although it was not known whether the reader was up to date.
+- After abort(), startUpdate() returns TARGET_NOTREADY with the status UPDATE_ERROR if the item that was running failed, or if the module did not return to its application. Before, it returned NONE with the status READY.
+- When an accessory item fails, its lastError and getLastErrorText() tell why, such as "McuMgr error: ..." or "NUR error: ...". Before, both were left empty or held an older text, and only the PRG_ERROR event told about the failure.
+- GetAvailableUpdates() throws an exception when the reader cannot be checked, such as when it is not connected. Before, it returned an empty list, as for a reader that needs no update.
+- loadZipFromFile() keeps the reason for an invalid zip in getLastErrorText(), as loadZip() does. Before, the text was "loadZipFromFile/loadZip error".
+- new NiduLib() no longer removes the accessory updater that setNurApi() created, and it clears all the state of the update: also the loaded zip, which getZip() returned, and what the last validation found out about the accessory.
+- validate() and startUpdate() without setNurApi() return TARGET_NOTREADY, and getLastErrorText() says "No NurApi: call setNurApi() first". Before, they threw NullPointerException.
+
+Fixes
+- A NiduLib that was set up before another one was created could not check or update accessories: validate() reported TARGET_NOTREADY.
+- abort() from another thread was not certain to be seen by startUpdate().
+
+Documentation
+- The docs site https://nordicid.github.io/nur_update_java/ has a guide (overview, updating a reader, accessories, troubleshooting), the API reference in one Markdown file, the Javadoc, and llms.txt for AI assistants.
+- The Javadoc of NiduLib, UpdateItem, Event, Status, Error and NiduLibListener tells what each event carries and on which threads, the order of the calls, what happens to the connection during an update, and when each status and error occurs.
+
+Build
+- A release deploys its documentation to the docs site.
+
 v6.2.0
 NiduLib reads its JSON with the Jackson it already bundles, updates EXA accessories over MCUmgr from desktop applications, and fixes many errors in validating and updating. The API is unchanged; one constant is new.
 
