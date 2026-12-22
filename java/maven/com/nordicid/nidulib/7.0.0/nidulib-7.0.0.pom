@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd" xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <!-- This module was also published with a richer model, Gradle metadata,  -->
+  <!-- which should be used instead. Do not delete the following line which  -->
+  <!-- is to indicate to Gradle or any Gradle module metadata file consumer  -->
+  <!-- that they should prefer consuming it instead. -->
+  <!-- do_not_remove: published-with-gradle-metadata -->
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.nordicid</groupId>
+  <artifactId>nidulib</artifactId>
+  <version>7.0.0</version>
+  <name>NiduLib</name>
+  <description>Updates the firmware of Nordic ID and Brady UHF RFID readers and their accessories.</description>
+  <url>https://github.com/NordicID/nur_update_java</url>
+  <developers>
+    <developer>
+      <organization>Nordic ID</organization>
+      <organizationUrl>https://www.nordicid.com</organizationUrl>
+    </developer>
+  </developers>
+  <scm>
+    <connection>scm:git:https://github.com/NordicID/nur_update_java.git</connection>
+    <developerConnection>scm:git:ssh://git@github.com/NordicID/nur_update_java.git</developerConnection>
+    <url>https://github.com/NordicID/nur_update_java</url>
+  </scm>
+</project>

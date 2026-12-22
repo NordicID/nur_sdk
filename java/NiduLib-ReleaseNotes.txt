@@ -1,3 +1,54 @@
+v7.0.0
+The public API of NiduLib follows the naming conventions of Java: methods and fields in camelCase, no snake_case and no m prefixes, enum constants spelled out, and UpdateItem read with getters. This breaks the API: rename the calls as listed below. The behaviour of the update is unchanged, apart from the changes and fixes below. NiduLib 6.x stays in the nur_sdk Maven repository for applications that keep the old names.
+
+Renamed in NiduLib
+- GetAvailableUpdates(byte[]) -> getAvailableUpdates(byte[])
+- DownLoadFromURL(URL), DownLoadFromURL(String) -> downloadFromUrl(URL), downloadFromUrl(String)
+- DownLoadFromPath(String) -> downloadFromPath(String)
+- ParseVersion(String) -> parseVersion(String)
+- CompareVersion(int[], int[]), CompareVersion(String, String) -> compareVersion(int[], int[]), compareVersion(String, String)
+- GetFwInfoString(String, String) -> getFwInfoString(String, String)
+- ValidateEXA(int) -> validateExa(int)
+- version() -> getMajorVersion()
+- The public static fields are no longer public. Use these methods of the NiduLib object instead: mListener -> setListener() and getListener(), item[i] -> getUpdateItem(i), itemCount -> getItemCount(), lastError -> getLastErrorText().
+
+UpdateItem: getters instead of public fields
+- name -> getName()
+- filename -> getFilename()
+- fw_info -> getFwInfo()
+- status -> getStatus() and setStatus(Status)
+- required_nidu_ver -> getRequiredNiduVersion()
+- force (a byte, 0 or 1) -> isForceUpdate() (a boolean)
+- version_min -> getMinVersion(), which returns a copy
+- force_versions -> getForceVersions()
+- lastError -> getLastError()
+- start_addr and buflen -> getFirmware(), which returns a copy of the firmware of the item in the loaded zip. Before, an application copied it out of getZip() with these two fields.
+- The constructor and clear() are no longer public: only NiduLib creates items.
+
+Renamed enums and constants
+- The enum Error -> NiduError, so that it no longer hides java.lang.Error.
+- Error.TARGET_NOTREADY -> NiduError.TARGET_NOT_READY
+- Error.INVALID_HANDLE and Error.INVALID_ARGUMENT, which NiduLib never returned, are removed.
+- AccMcuMgr.programBootloader(byte[]) and programApplication(byte[]) return NiduError.
+- Status.PRORAMMING -> Status.PROGRAMMING
+- Status.UPTODATE -> Status.UP_TO_DATE
+- Event.PRG_BEGIN -> Event.ROUND_BEGIN. It is sent at the start of each round of startUpdate(), so it can come more than once.
+- Event.PRG_END -> Event.UPDATE_END
+- Event.PRG_ITEM_START -> Event.ITEM_START
+- Event.PRG_ERROR -> Event.ITEM_ERROR
+
+Behaviour changes
+- Texts that contain the name of a method or an enum constant use the new name, such as "getAvailableUpdates() Cannot check the reader" or "Updating the accessory failed: TARGET_NOT_READY".
+- NiduLib accepts update items with a required_nidu_version of 7.
+- startUpdate() waits 8 s after an accessory update before it updates the RFID module. Before, the module could be switched to its bootloader too soon after the last restart of the accessory; it then failed with "Page programming failure" at page 0 and stayed in its bootloader. Updates without an accessory item do not wait. The wait counts from the last accessory update, also one of an earlier startUpdate() that abort() stopped, and abort() during the wait stops the update before the module is touched.
+
+Fixes
+- A NUR3-0W1 or NUR3-0W5 module that stayed in its bootloader, such as after a failed update, was not offered its application by validate(), so it could not be updated again. Only a NURV3-1W was recognised there.
+- The sample application showed an update as running for ever when NiduLib failed with an Error instead of an Exception. It now shows the update as failed and logs the Error.
+
+Documentation
+- The guide, llms.txt, the README and the sample application use the new API.
+
 v6.2.1
 NiduLib reports errors that it hid before: in an update that was aborted or could not be validated again, in GetAvailableUpdates() and in loadZipFromFile(). NiduLib also has a docs site, and the Javadoc of its public API is written again. The API is unchanged.
 
