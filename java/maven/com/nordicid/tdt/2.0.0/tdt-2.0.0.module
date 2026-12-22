@@ -1,0 +1,100 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.nordicid",
+    "module": "tdt",
+    "version": "2.0.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "tdt-2.0.0.jar",
+          "url": "tdt-2.0.0.jar",
+          "size": 76330,
+          "sha512": "9c386a090fe95fcab557b6f6041892683a24d326168469d29445faf2987d8ec0db0d129aca4746491e0f171619cd4d8c6205601331b50ea2e5b89631d121406a",
+          "sha256": "45dd7def981c16f48905cea502680d7855dd8ad531d1cbd75308606d58102efb",
+          "sha1": "a79f676d5db8337326f4fbd1bbd0705bd4205248",
+          "md5": "eac55b7effe277e57976b55731dab81b"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "tdt-2.0.0.jar",
+          "url": "tdt-2.0.0.jar",
+          "size": 76330,
+          "sha512": "9c386a090fe95fcab557b6f6041892683a24d326168469d29445faf2987d8ec0db0d129aca4746491e0f171619cd4d8c6205601331b50ea2e5b89631d121406a",
+          "sha256": "45dd7def981c16f48905cea502680d7855dd8ad531d1cbd75308606d58102efb",
+          "sha1": "a79f676d5db8337326f4fbd1bbd0705bd4205248",
+          "md5": "eac55b7effe277e57976b55731dab81b"
+        }
+      ]
+    },
+    {
+      "name": "javadocElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "tdt-2.0.0-javadoc.jar",
+          "url": "tdt-2.0.0-javadoc.jar",
+          "size": 206625,
+          "sha512": "cc1a775af776d2a8ad3f8a41f0a0fbe851ee1ab8e7022a79064b0a9e1eb201691cb8e66dea6c7ef8b2e6c3556556746c8e236b2e04dda0cb8551d5eb98e8b03a",
+          "sha256": "742cc7fb0572a73b11bfe2652bb72352e59337ddd4891f326b17cf6f90c87783",
+          "sha1": "573b49ce76cd22b65dc15704de1bf8153e097b57",
+          "md5": "a2f78064eaf7b072cdf967aada3b4d71"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "tdt-2.0.0-sources.jar",
+          "url": "tdt-2.0.0-sources.jar",
+          "size": 58216,
+          "sha512": "52c1e5aa197fd694ee1ea339f49dba9bf8fb8298bdfc304e147e608d9eebdce743cdc981cc40f370536113da23669e78c1f7c1c28ab0eec72ecd526a8cc052d1",
+          "sha256": "0fcfdfb3fe36adbfccf517c265b53cdd5f891ccf4e62a16e45e8fe4dc363d55a",
+          "sha1": "4d40f096fe5a64c9a7e936e627a04f45a6a7c29d",
+          "md5": "28e185990c66f27e4c10e2254434c208"
+        }
+      ]
+    }
+  ]
+}

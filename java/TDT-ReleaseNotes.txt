@@ -1,0 +1,143 @@
+v2.0.0
+The library is now Java only, and is built with Gradle.
+
+- The repository is renamed to nur_java_tdt. The Maven artifact is com.nordicid:tdt.
+- The .NET library is deprecated and moved to legacy/. It is no longer built or maintained. For .NET, use NordicID.NurApi.TagCodec.
+- The library is compiled for Java 8 and has no dependencies. The jar has the MIT license in META-INF.
+- The friendly name of adi-var is now correct on all platforms. Before, its dash was garbled when the library was compiled on a system whose default encoding is not Windows-1252.
+- The names of the filter values are those of TDS 2.3, Section 10. Before, they were the names of TDS 1.x, and filter 7 of the 3-bit filters had no name (getFilterName returned null). For example, SGTIN filter 1 is now "Point of Sale (POS) Trade Item".
+- 7-bit strings with " % & / < > or ? (sgtin-198, sgln-195, grai-170, giai-202) decode to a Tag URI and an EPC URI. Before, buildTagURI and buildPureIdentityURI threw IllegalFormatConversionException.
+- 7-bit strings accept only the 82 characters of TDS 2.3, Table A-1. Before, @ [ \ ] ^ and ` were accepted.
+- The Gdti113Tag (was GDTI113Tag) constructor for a new tag is deprecated: GDTI-113 is deprecated since TDS 1.9. Decoding GDTI-113 is unchanged.
+- buildElementString (was buildBarcode) writes a serial, extension or asset reference with its own characters. Before, buildBarcode read them as URI text, so a value with % came out wrong (a%41 became aA) or threw.
+- buildElementString throws EpcException (error code NO_ELEMENT_STRING) for gid-96, usdod-96 and adi-var, which are not GS1 keys. Before, buildBarcode returned a string that was not an element string; for adi-var it started with the GTIN AI 01.
+- toHex (was buildDataString) pads the EPC with zero bits to whole 16-bit words, as it is stored in EPC memory (TDS 2.3, Section 15.1.1). Before, it padded to bytes: sgtin-198 and sgln-195 had 50 hex digits instead of 52.
+- usdod-96 can be encoded. Before, buildDataString threw "Out of bounds".
+- adi-var can be encoded, and its fields are checked: a 5- or 6-character CAGE/DoDAAC, a part number of 0-32 and a serial of 1-30 characters of TDS 2.3 Table G-1, and # only as the first serial character. The CAGE/DoDAAC field has the new encoding EpcEncoding.CAGE_6BIT.
+- adi-var input that is too short fails with EpcException. Before, the error was printed with a stack trace and the fields were empty. Decoding adi-var no longer prints "ADI str=".
+- Invalid values are rejected with EpcException instead of being changed (TDS 2.3, Sections 10 and 14.3.1):
+  - a filter value too large for the filter bits; before, it kept only its low bits (filter 8 was written as 0)
+  - an integer of 2^b or more; before, it kept its low b bits (SGTIN-96 serial 2^38 was written as 0)
+  - leading zeros in a serial or other unpadded integer; before, they were dropped (0123 was written as 123)
+  - an empty integer; before, it was written as 0
+  - a GDTI-113 serial that is empty or has characters other than digits; before, it was accepted, and a serial with letters made buildDataString throw NumberFormatException
+  - an integer that is not decimal digits, such as the serial 0x1A85; before, it was read as hex (6789)
+  - a field of a partition table with more digits than its partition allows; before, it was cut to that length (with partition 5, the item reference 1000000 became 100000)
+  - a usdod-96 CAGE/DoDAAC that does not have 5 or 6 of the characters 0-9, A-H, J-N, P-Z
+- toBitString (was buildBitString) returns the bits header first. Before, the bits of each byte were reversed.
+- INVALID_FILTER and INVALID_PARTITION are different error codes. Before, both were 3.
+- decode(data, length) fails with EpcException (OUT_OF_BOUNDS) when the length is longer than the array. Before, the byte[] constructor threw ArrayIndexOutOfBoundsException.
+- The library prints nothing.
+- getSegmentStringLength (was getSegmentStrLen) of the adi-var CAGE/DoDAAC is 6, the length of a DoDAAC; before, it was 4. For integers that are not padded, it is the digits of the largest value: 12 for the SGTIN-96 serial; before, it was one digit too few.
+- A usdod-96 tag whose CAGE/DoDAAC bytes are zero fails with EpcException. Before, it threw StringIndexOutOfBoundsException.
+- The public API is renamed to Java naming, with acronyms written as words. Old name -> new name:
+  Classes:
+  - EPCTagEngineException -> EpcException
+  - EPCTagEngineErrorCodes -> EpcErrorCode
+  - EPCTagEngine -> EpcTagEngine
+  - EPCUtil -> removed; its helpers are internal now
+  - TDTPartitionEntry -> EpcPartition
+  - TDTScheme -> EpcScheme
+  - GENEPCTag -> EpcTag
+  - SGTIN96Tag -> Sgtin96Tag
+  - SGTIN198Tag -> Sgtin198Tag
+  - SSCC96Tag -> Sscc96Tag
+  - SGLN96Tag -> Sgln96Tag
+  - SGLN195Tag -> Sgln195Tag
+  - GRAI96Tag -> Grai96Tag
+  - GRAI170Tag -> Grai170Tag
+  - GIAI96Tag -> Giai96Tag
+  - GIAI202Tag -> Giai202Tag
+  - GSRN96Tag -> Gsrn96Tag
+  - GDTI96Tag -> Gdti96Tag
+  - GDTI113Tag -> Gdti113Tag
+  - GID96Tag -> Gid96Tag
+  - USDOD96Tag -> Usdod96Tag
+  - ADITag -> AdiVarTag
+  Methods and constants (setXxxInt(long) became an overload setXxx(long)):
+  - buildTagURI -> buildTagUri
+  - buildPureIdentityURI -> buildPureIdentityUri
+  - getSegmentEnc -> getSegmentEncoding
+  - getSegmentStrLen -> getSegmentStringLength
+  - getSegmentInt -> getSegmentAsLong
+  - setSegmentInt -> setSegment
+  - getSegmentPad -> isSegmentPadded
+  - getSegmentReserved -> isSegmentReserved
+  - EPCDef -> EpcHeader and EpcEncoding (see below); HDR_ADIVAR -> EpcHeader.ADI_VAR
+  - getTagEngine -> getEngine
+  - buildBarcode -> buildElementString; its parameters are includeSerial, includeAis and includeCheckDigit
+  - buildSegmentForDisplay -> getSegmentUriForm
+  - setCompanyPrefixInt is removed: use setCompanyPrefix(String). In 2.0.0 the digits of the company prefix select the partition, and a number has no leading zeros, so it cannot give the company prefix 0614141. setSegment(0, long) fails with INVALID_DIGITS for a scheme with a partition table.
+  - getItemRef_NoInd -> getItemReferenceWithoutIndicator
+  - setItemRef_NoInd -> setItemReferenceWithoutIndicator
+  - setItemRefInt -> setItemReference
+  - getItemRef -> getItemReference
+  - setItemRef -> setItemReference
+  - setSerialInt -> setSerial
+  - getSerialRef_NoExt -> getSerialReferenceWithoutExtension
+  - setSerialRef_NoExt -> setSerialReferenceWithoutExtension
+  - setSerialRefInt -> setSerialReference
+  - getSerialRef -> getSerialReference
+  - setSerialRef -> setSerialReference
+  - setAssetRefInt -> setAssetReference
+  - getAssetRef -> getAssetReference
+  - setAssetRef -> setAssetReference
+  - setServiceRefInt -> setServiceReference
+  - getServiceRef -> getServiceReference
+  - setServiceRef -> setServiceReference
+  - setLocationRefInt -> setLocationReference
+  - getLocationRef -> getLocationReference
+  - setLocationRef -> setLocationReference
+  - setExtensionInt -> setExtension
+  - setDocTypeInt -> setDocumentType
+  - getDocType -> getDocumentType
+  - setDocType -> setDocumentType
+  - setAssetTypeInt -> setAssetType
+  - setObjectClassInt -> setObjectClass
+  - getGMN -> getGeneralManagerNumber
+  - setGMN -> setGeneralManagerNumber
+  - getGMI -> getCageOrDodaac
+  - setGMI -> setCageOrDodaac
+  - getCAGEOrDoDAAC -> getCageOrDodaac
+  - setCAGEOrDoDAAC -> setCageOrDodaac
+- Segment values are String, not StringBuilder: getSegment, setSegment and the getters and setters of the tag classes.
+- EPCDef is replaced by two enums: EpcHeader (the headers, with getValue() and getSchemeName(); HDR_SGTIN96 -> EpcHeader.SGTIN_96, HDR_ADIVAR -> EpcHeader.ADI_VAR) and EpcEncoding (ENC_INTEGER -> INTEGER, ENC_7BIT_STR -> STRING_7BIT, ENC_8BIT_CAGE -> CAGE_8BIT, ENC_6BIT_STR -> STRING_6BIT, ENC_NUMERIC_STR -> NUMERIC_STRING). getHeader() returns EpcHeader; before, headers were a mix of byte and int.
+- The filter and the partition are int, not byte.
+- The schemes: EpcScheme.all() replaces getSchemeList() and getSchemeNameList(); EpcScheme.forHeader(EpcHeader) replaces getSchemeForHeader(byte); EpcScheme.forName(String) replaces setSchemeByName. getFilterNames() returns a List of one name per filter value. EpcScheme, EpcPartition and their lists cannot be changed.
+- Removed, because they could put the engine in a wrong state or were internals: setScheme, setHeader, setSchemeByName, setPartition (also from the tag classes), validateInput, shiftLeft, getPartitionTable, getPartitionTableSize and getPartitionTableEntry of the engine (use getScheme().getPartitionTable()), setSegment(i, value, setPartition), EpcTag.buildData, and the public class EPCUtil.
+- setSegment(0, prefix) and setCompanyPrefix select the partition from the number of digits of the company prefix, so the prefix needs all its digits, with its leading zeros. In 1.x, setPartition(5) with setCompanyPrefix("614141") stored 0614141; in 2.0.0, "614141" selects partition 6 and gives a different EPC: urn:epc:tag:sgtin-96:3.614141.0812345.6789, not 3.0614141.812345.6789. If segment 1 or 2 is already set and does not fit the new partition, it fails with INVALID_PARTITION and changes nothing.
+- New EpcTagEngine(EpcHeader) creates an engine for a new EPC; EPCTagEngine(int) is gone.
+- EpcTag.of(engine) returns the tag class of an engine's scheme.
+- No method declares throws Exception. EpcException (was EPCTagEngineException) is unchecked: it extends IllegalArgumentException. Catch it where the input comes from outside.
+- EpcErrorCode (was EPCTagEngineErrorCodes) is an enum, and getErrorCode() returns it. Changes to the codes:
+  - INVALID_DIGITSTRING -> INVALID_DIGITS; 1.x never threw it
+  - a character other than a digit in an integer field, such as setSerial("12a"), fails with INVALID_DIGITS (was STRING_INVALID_CHARS); so does a GDTI-113 serial that is empty or has other characters than digits (before, such a serial was accepted)
+  - new STRING_TOO_SHORT for a CAGE/DoDAAC of fewer than 5 characters (before, it was accepted, and buildDataString failed with OUT_OF_BOUNDS) and an adi-var serial that is empty
+  - new INVALID_URI
+  - SUCCESS, NO_SCHEME and NOT_EVEN are gone: they can no longer happen
+- New: EpcTagEngine.encode(tagUri) encodes an EPC Tag URI (TDS 2.3, Sections 12.4 and 14.3). It checks the grammar, the digits of the partition fields and the %-escapes (upper or lower case), and fails with INVALID_URI, also for a %-escape that is not two hex digits. A "." in a 7-bit string field, such as the serial of sgtin-198, is part of the string (TDS 2.3, Section 5). A field has only the %-escapes of its grammar (TDS 2.3, Sections 5 and 6.3.18): any in a 7-bit string, %2F and %23 in the cpi-var part reference, %2F in the adi-var part number and serial, and %23 only as the first character of the adi-var serial; none in the others. Control fields ([att=xNN], [umi=1]) are not supported.
+- New: EpcTagEngine.decode(String hex), decode(byte[]) and decode(byte[], length) replace the constructors EPCTagEngine(String) and EPCTagEngine(byte[], int).
+- buildDataString -> toHex, buildBitString -> toBitString, also in the tag classes. New: toBytes() gives the EPC as bytes.
+- EpcTagEngine is documented as not thread-safe. EpcScheme, EpcPartition and the enums are immutable.
+- The EPC memory bank with its PC and XPC words (TDS 2.3, Section 15) is not supported: decode and encode take the EPC bits only.
+- Also removed for 2.0.0: the public constructor, setupPartitionTableDigitLengths, getPartitionTableSize and the protected fields of TDTScheme (EpcScheme); the public constructors and the public segBits and segDigits arrays of TDTPartitionEntry (EpcPartition has getSegmentBits and getSegmentDigits); the GENEPCTag(EPCTagEngine, int) constructor (use the tag classes, or EpcTag.of).
+- toHex fails with SERIAL_MISSING if a field that the EPC needs was never set. Before, an empty CAGE code, numeric string or string serial was written in a way that moved or broke the other fields.
+- Input that ends before the EPC does fails with TOO_LITTLE_DATA. Before, it failed with OUT_OF_BOUNDS, or a short SGTIN-198, SGLN-195, GRAI-170 or GIAI-202 decoded without an error.
+- getSegmentAsLong fails with TOO_LARGE for a value that does not fit a long. Before, getSegmentInt returned a wrong number.
+- New schemes, with their coding tables, filter names, URIs and element strings (TDS 2.3, Section 14.6): gsrnp-96 (0x2E), gdti-174 (0x3E), cpi-96 (0x3C), cpi-var (0x3D), sgcn-96 (0x3F), itip-110 (0x40) and itip-212 (0x41). New tag classes: Gsrnp96Tag, Gdti174Tag, Cpi96Tag, CpiVarTag, Sgcn96Tag, Itip110Tag, Itip212Tag. The library now has all 22 schemes of TDS 2.3 except those with + and ++.
+- ITIP has five segments; EpcScheme.getSegmentCount() tells how many a scheme has.
+- getTotalBits of adi-var is 68, its minimum. Before, it was 96.
+- A header that the library does not decode fails with the new error code UNSUPPORTED_SCHEME, and the message says what it is (TDS 2.3, Table 14-1): an unprogrammed tag, TID memory, a TDS 2.x '+' or '++' scheme by name, or reserved. Before, it failed with error code 0 and the message "Not valid header". INVALID_SCHEME is for an unknown scheme name.
+- giai-202 fails with STRING_TOO_LONG for an individual asset reference longer than TDS 2.3, Table 14-20 allows: 18 characters with a 12-digit company prefix, up to 24 with a 6-digit one. Before, the limit was the bits / 7, 21 to 24 characters, which gave a GIAI of more than 30 characters.
+- cpi-96 fails with TOO_LARGE for a component/part reference with more digits than Table 14-34 allows (3 to 9 by partition), and cpi-var for a serial of more than 12 digits (Table 14-26).
+- gid-96 has the friendly name "General Identifier" and the segment names "General Manager Number", "Object Class" and "Serial Number" (TDS 2.3, Table 14-29). Before, they were empty.
+- A 7-bit string must have at least one character, and the bits after its terminator must be zero (TDS 2.3, Section 14.4.2). An empty one fails with STRING_TOO_SHORT, or INVALID_URI in encode(); non-zero bits after the terminator or after the last whole character (giai-202, Section 14.4.5) fail with STRING_INVALID_CHARS. Before, both were decoded.
+- The reserved bits of sscc-96, gsrn-96 and gsrnp-96 must be zero: other values fail with the new error code RESERVED_NOT_ZERO (TDS 2.3, Section 14.4). Before, they were ignored.
+- A company prefix with fewer than 6 digits fails with STRING_TOO_SHORT. Before, it was padded with zeros.
+- setItemReferenceWithoutIndicator and setSerialReferenceWithoutExtension keep the first digit and pad the rest with zeros: "5" gives 300005, not 000035. If the field is not set, they fail with SERIAL_MISSING. getIndicatorDigit, getExtensionDigit and the getters without them return "" for a field that is not set.
+- buildElementString of grai-96 and grai-170 leaves out the serial when includeSerial is false.
+- buildTagUri, buildPureIdentityUri and buildElementString fail with SERIAL_MISSING if a field is not set, as toHex does. buildElementString with includeSerial false does not need the serial: it still gives a GTIN alone, as before. Before, they gave a URI such as urn:epc:tag:sgtin-96:0..., a wrong element string or StringIndexOutOfBoundsException.
+- decode(hex) fails if the hex digits do not hold all bits of the EPC: with TOO_LITTLE_DATA, or for adi-var and cpi-var with the error of the field that is cut. Before, a missing last digit was read as 0: the 23 digits 3074257BF7194E4000001A8 decoded to serial 6784 instead of failing.
+- An adi-var serial of only # fails with STRING_TOO_SHORT, also when it is decoded, and with INVALID_URI in encode(): a character must follow the # (TDS 2.3, Section 6.3.18). Before, it was decoded.
+- The adi-var getters (getSegment, getPartNumber, getSerial) return the characters themselves, such as //ZNNFPTIGVTE8NX5HHMCPHS0. Before, they returned the URI form, %2F%2FZNNFPTIGVTE8NX5HHMCPHS0. getSegmentUriForm gives the URI form.
+- The Javadoc has an overview page with examples, and gives the limits of each field of each tag class, the value ranges and the TDS 2.3 sections.
