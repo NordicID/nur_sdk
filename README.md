@@ -19,7 +19,7 @@ These platforms are maintained by community members, we highly appreciate contri
 - [Expo (React Native)](https://www.npmjs.com/package/expo-nur-sdk), Android only, Thanks [ashleyww93](https://github.com/ashleyww93)
 
 ### Docs
-- docs folder contains general NUR related documentation
+- [Documentation](docs): links to the developer documentation of each language, and of the NUR protocol
 
 ### Drivers
 - drivers folder contains USB drivers for NUR enabled products
