@@ -1,0 +1,103 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.nordicid",
+    "module": "nurapi-android",
+    "version": "2.3.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.9"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "com.nordicid",
+          "module": "nurapi",
+          "version": {
+            "requires": "1.13.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "nurapi-android-2.3.1.aar",
+          "url": "nurapi-android-2.3.1.aar",
+          "size": 77041,
+          "sha512": "468f7dabb954e790a69a0dcb854da965c8d5ce2777dd5003f812b23ddf7655a6dbffbacd5a4cec0f237a51dfe66323b48c52f605fd171ead00ca2047c8e333f1",
+          "sha256": "7bcb61ebb29f2f4395cb4f184d1a00f72272fe5c2251da7d086a9f4e3f787cee",
+          "sha1": "994641499becbe90bd566601a05786165d2ff6c8",
+          "md5": "cb011c8c48054708284c0fb99818e242"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "no.nordicsemi.android.support.v18",
+          "module": "scanner",
+          "version": {
+            "requires": "1.6.0"
+          }
+        },
+        {
+          "group": "com.nordicid",
+          "module": "nurapi",
+          "version": {
+            "requires": "1.13.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "nurapi-android-2.3.1.aar",
+          "url": "nurapi-android-2.3.1.aar",
+          "size": 77041,
+          "sha512": "468f7dabb954e790a69a0dcb854da965c8d5ce2777dd5003f812b23ddf7655a6dbffbacd5a4cec0f237a51dfe66323b48c52f605fd171ead00ca2047c8e333f1",
+          "sha256": "7bcb61ebb29f2f4395cb4f184d1a00f72272fe5c2251da7d086a9f4e3f787cee",
+          "sha1": "994641499becbe90bd566601a05786165d2ff6c8",
+          "md5": "cb011c8c48054708284c0fb99818e242"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseJavaDocPublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "nurapi-android-2.3.1-javadoc.jar",
+          "url": "nurapi-android-2.3.1-javadoc.jar",
+          "size": 416386,
+          "sha512": "1bdf9f11ebd582fa72badd0799093d1ec90aee54a4ce0aeb48d11f0710f1a9bd713c1678c6fa95f64e66bdec5beebd2e58e41c48f015952be6f3cc4dddccd3bd",
+          "sha256": "7c010c962688adb462619e7ea3ea9c4b60a93d1ceac2933e7d999584f16847c5",
+          "sha1": "02fe520e1ccdbd5d27b896f12f4b9c47e78a8c0d",
+          "md5": "d1ad8391d7c44492d9859ad81170d5f5"
+        }
+      ]
+    }
+  ]
+}

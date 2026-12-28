@@ -1,0 +1,99 @@
+v2.3.1
+ - Updated NurApi from 1.10.0 to 1.13.0
+ - NurApiAndroid is now also available as a Maven package: com.nordicid:nurapi-android
+ - Added setup and usage guide to README
+
+v2.3.0
+ - Added CI build
+ - Fixed errors for native gradle build
+ - Throw security exceptions on missing permissions
+
+v2.2.7
+ - Added new parameter to startDeviceRequest
+
+v2.2.6
+ - Reverted to Java 17 due to Android firmware JDK API 34 supporting maximum of Java 17
+
+v2.2.5
+ - Fixed transport layer reconnect failure
+
+v2.2.3
+ - Added support for layout color
+ - Cut dialog title bar
+
+v2.1.0
+ - Android API 34 update
+ - Fix USB autoconnection with ANdroid 14
+
+v2.0.71
+ - Fix USB CDC profile detection
+
+v2.0.70
+ - Added mssing accesrroies support
+
+v2.0.60
+ - USB CDC profile handling support
+
+v2.0.50
+ - Fixed USB connection to connect reader in Android 12 or higher
+
+v2.0.42
+ - Fix version mismatch
+ - Android 13 support
+
+v2.0.31
+- Fixed perbuild
+
+v2.0.30
+ - NurApiUsbAutoConnect: Fix error that made the RFID got disconnected when any USB device
+   is disconnected instead of disconnecting only when the Nur device is disconnected
+
+v2.0.21
+- Uodated Gradle version to build project
+
+v2.0.20
+- USB fixes
+
+v2.0.14
+- Device scan: Removed mDNS scan as NurApi (ver 1.8.1.38) queryEthernet() support it now.
+- Fixed LinkedHashMap.Entry error (caused by JavaVersion.VERSION_1_8)
+
+v2.0.13
+- Update BLE transports for SmartPair library
+
+v2.0.11
+- Added Nordic ID Smart Pair support
+- Added interface BleScannerListenerEx to BleScanner to get whole ScanResult
+- Faster socket transport disconnect during connecting to unreachable address
+
+v2.0.10
+- Fixed integrated device manufacturer name
+
+v2.0.9
+- Fixed MDNS Network search
+- Fixed possible NPE on BLE transport
+
+v2.0.8
+- Fixed BLE bonded mode reconnect on some cases. Might get stuck in "connecting" state
+
+v2.0.7
+- Fix possible NPE when scanning for mdns devices
+
+v2.0.6
+- Fixed crash bug on BLE listner
+
+v2.0.5
+- Added "Allow pairing" functionality
+
+v2.0.3
+- Fixed crash on MDNS discovery when other MDNS resolving already active, happens when many MDNS devices detected same time
+
+v2.0.2
+- Added MDNS discovery
+
+v2.0.1
+- Cleanup
+
+v2.0.0
+- Separate NurApiAndroid from samples repo
+
