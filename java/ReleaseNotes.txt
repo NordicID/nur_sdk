@@ -1,3 +1,13 @@
+v1.13.1
+Fixes for the accessory classes.
+
+Fixes
+- AccessoryExtension.getConfig() failed on readers with old firmware that send the short, 24-byte configuration.
+- AccConfig: a device name that fills the whole 32-byte field was read as empty. A name with characters such as ä lost its last characters when the configuration was written.
+- AccessoryExtension.imagerCmd() threw ArrayIndexOutOfBoundsException if the menu label ended right after the closing @ZZ. It now throws NurApiException if a @ZZ marker is missing from the label, or if the command is too long for the packet; before, it could send a cut command or a wrong length.
+- AccessoryExtension.getBattVoltage() and cancelBarcodeAsync() throw NurApiException, not other runtime exceptions, if the reply is too short or there is no transport.
+- AccessoryExtension.splitByChar() did not split at the given character if it was a letter or a digit.
+
 v1.13.0
 queryEthDevices() finds all network readers, and members that only old readers or the old socket server use are deprecated.
 
