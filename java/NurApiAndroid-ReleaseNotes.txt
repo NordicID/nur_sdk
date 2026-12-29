@@ -1,3 +1,53 @@
+v3.0.0
+Removed
+ - The package com.nordicid.nuraccessory. Use the accessory classes of NurApi, in com.nordicid.nurapi. They support the same features, and also sensors.
+
+Migrating from com.nordicid.nuraccessory
+ - NurAccessoryExtension: use AccessoryExtension
+ - NurAccessoryConfig: use AccConfig
+ - NurAccessoryBattery: use AccBattery
+ - NurAccessoryVersionInfo: use AccVersionInfo
+ - AccessoryBarcodeResult and AccessoryBarcodeResultListener: use AccBarcodeResult and AccBarcodeResultListener
+ - unregisterBarcodeResultListener(): use registerBarcodeResultListener(null)
+ - isWirelessChargingOn(): use getWirelessChargeStatus(). It returns ACC_WIRELESS_CHARGE_STATUS and does not throw: errors are Fail or NotSupported. For an unknown reply it returns null.
+ - setWirelessChargingOn(boolean) and WIRELESS_CHARGING_*: use setWirelessCharge(boolean) and ACC_WIRELESS_CHARGE_STATUS. Other NurApi errors are now Fail, not the error code.
+ - imagerCmd(String, int) with IMAGER_TYPE_OPTICON: use imagerCmd(String, ACC_IMAGER_TYPE) with ACC_IMAGER_TYPE.Opticon
+ - interpretEventData() and handleUnknownEvent(): no replacement. AccessoryExtension handles the events itself.
+ - The other methods have the same names and parameters.
+
+What works differently in the NurApi classes
+ - Create only one AccessoryExtension for each NurApi object. A second one takes the barcode events from the first one.
+ - AccBarcodeResult.strBarcode does not have the last byte of the barcode event, a carriage return, which the old class included. If your app always removes the last character of the text, remove that code.
+ - Barcode events with the old ID 0x83 are not supported, only those with 0x90.
+ - AccConfig.isDeviceEXA31() is true only if the reader also has an imager.
+ - imagerCmd() throws NurApiException if a ZZ marker is missing from the menu label.
+
+Changes
+ - Updated NurApi from 1.13.0 to 1.13.1. It has the accessory fixes made in this library after 2.3.1.
+ - onDestroy() of the BLE and USB transports now closes the connection, as it already did for TCP
+ - USB readers are found by vendor and product ID
+ - NurApiUsbTransport.connect() throws an exception if it fails
+ - Calling BleScanner.init() is optional
+ - The library no longer sets android:label, android:allowBackup and android:supportsRtl, which could conflict with the manifest of the app. If your app needs them, set them in its own manifest.
+ - startDeviceRequest() now uses scanTimeout and filterNID, which had no effect before. Scan time 0 means 10 seconds.
+ - New documentation with a guide and API reference: https://nordicid.github.io/nur_nurapi_android/
+
+Fixes
+ - BLE: turning Bluetooth off during a scan could crash the app, and the reader did not reconnect when Bluetooth came back on
+ - BLE: a command could time out although the reader replied, and old data could be sent after a reconnect
+ - USB: the reader connects right after the user gives the permission, and setAddress("") really disables USB
+ - BLE: setAddress("") could crash the app if a paired reader was not connected yet, and it did not stop looking for a reader
+ - BLE: changing the address or disconnecting while NurApi was still connecting could crash the app
+ - BLE: an earlier reader is disconnected at once when the address is changed, and setting the same address again keeps the connection
+ - USB: onResume() connects again also if onStop() was called during the permission question
+ - The timer of a stopped device scan could end the next scan early, and a scan without the Bluetooth permissions never ended
+ - The message about location services is not shown if the app declares BLUETOOTH_SCAN with neverForLocation
+ - TCP: getDetails() could tell that the address is not valid although the reader was connected
+ - Creating a transport for the type "SmartPair" failed if the language of the device was Turkish
+ - TCP: onResume() no longer connects when the address is "disabled" or not set
+ - Device names with ';' can no longer change the type or address in a device spec
+ - NurDeviceSpec.hashCode() matches equals()
+
 v2.3.1
  - Updated NurApi from 1.10.0 to 1.13.0
  - NurApiAndroid is now also available as a Maven package: com.nordicid:nurapi-android
