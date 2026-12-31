@@ -1,0 +1,32 @@
+v2.0.0
+NurDeviceUpdate uses NiduLib 7.0.0 and nurapi-android 3.0.0, and gets them from the nur_sdk Maven repository. The API of this library (NurUpdateParams and the NurDeviceUpdate activity) is unchanged, but these two libraries break their own APIs: see "Moving from 1.6.0". Updating EXA accessories over the old Nordic DFU is more reliable, also when the user goes to another app.
+
+Moving from 1.6.0
+- This library is now also in the nur_sdk Maven repository, which needs no GitHub token. It is still in GitHub Packages.
+- Applications get nurapi-android 3.0.0 and nurapi 1.13.1 with this library. Remove your own copies of NurApi and NurApiAndroid, such as jar and aar files or modules. nurapi-android 3.0.0 no longer has the package com.nordicid.nuraccessory.
+- Applications that also use NiduLib must move to NiduLib 7.0.0 and its new names, such as getAvailableUpdates() and downloadFromUrl(). The changelog of NiduLib lists them.
+- NiduLib no longer offers updates to accessories without MCUmgr: their items stay NOT_READY. An application that lists the available updates with NiduLib must set these items READY itself in the VALIDATE event, see "Check for updates" in https://nordicid.github.io/nur_update_android/. NurDeviceUpdate does this in its own updates.
+
+Behaviour changes
+- If several accessories are in DFU mode, the one with the strongest signal is updated. Before, it was the first one found. A device with the expected DFU address is still selected first.
+- The search for the accessory in DFU mode ends 3 s after the first device is found. Before, it took 10 s if the expected DFU address was not found.
+- After a DFU update, the library waits up to 120 s for the accessory to connect again. Before, it was 50 s. The time runs only while the update screen is visible.
+- The update does not start again when the screen is rotated.
+- Errors that were hidden are shown: the update file cannot be saved, the reader cannot be validated after a DFU update, or the update stops with an exception. Before, the screen could show "Device UP-TO-DATE" after these. A failed DFU update shows its real error instead of "Timeout".
+
+Fixes
+- The update did not end if the DFU update finished while the user was in another app.
+- The update failed with "Cannot connect to device" or "DFU Device not found" if the user was in another app when the accessory was searched for. Android may give no Bluetooth scan results in the background. The library now continues when the user comes back.
+- The update did not end if the accessory in DFU mode did not connect, or if a retry failed.
+- The update started even if the user closed the screen during the validation.
+- Another accessory in DFU mode could be updated, although the one with the expected DFU address was also found.
+- The expected DFU address was wrong if the Bluetooth address starts with a single zero, such as 0C:12:34:56:78:90.
+- The NiduLib listener of the application stopped getting events after an update. NurDeviceUpdate now sets it back when it closes, before onResume() of the application's activity.
+- Opening the notification of the DFU update could crash the application. It opens the application now, and does not start a new update if the update screen has been closed.
+- A second update screen could break an update that was still running. It now closes at once.
+- Aborting the DFU from its notification could show "Device UP-TO-DATE". It now shows "Update aborted".
+- "Searching target.." was replaced with "0%" as soon as it was shown.
+
+v1.6.0
+- NiduLib 6.1.1 from GitHub Packages.
+- MCUmgr support is checked also for EXA31 and EXA51.

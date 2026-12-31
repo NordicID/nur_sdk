@@ -1,0 +1,117 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.nordicid",
+    "module": "nurupdate",
+    "version": "2.0.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.9"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "com.nordicid",
+          "module": "nurapi-android",
+          "version": {
+            "requires": "3.0.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "nurupdate-2.0.0.aar",
+          "url": "nurupdate-2.0.0.aar",
+          "size": 117213,
+          "sha512": "5699a071b457ee4141e778a2ab65aa8099f704be2eb7c4b19ffa3a58491d2c777ee1673c9d50c1ddd76b2aec904db203f24e811cd36e531e8662df11ac34c134",
+          "sha256": "dc3406855a560919020c91c93eceaae893067f58c785d8f79466145948e6b4cd",
+          "sha1": "c0d980fef4c9be1df89d9a96799b6afe21816774",
+          "md5": "7d9da79dd8be9892a04f93399ff86ada"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.appcompat",
+          "module": "appcompat",
+          "version": {
+            "requires": "1.0.0"
+          }
+        },
+        {
+          "group": "androidx.constraintlayout",
+          "module": "constraintlayout",
+          "version": {
+            "requires": "1.1.2"
+          }
+        },
+        {
+          "group": "com.nordicid",
+          "module": "nidulib",
+          "version": {
+            "requires": "7.0.0"
+          }
+        },
+        {
+          "group": "com.nordicid",
+          "module": "nurapi-android",
+          "version": {
+            "requires": "3.0.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "nurupdate-2.0.0.aar",
+          "url": "nurupdate-2.0.0.aar",
+          "size": 117213,
+          "sha512": "5699a071b457ee4141e778a2ab65aa8099f704be2eb7c4b19ffa3a58491d2c777ee1673c9d50c1ddd76b2aec904db203f24e811cd36e531e8662df11ac34c134",
+          "sha256": "dc3406855a560919020c91c93eceaae893067f58c785d8f79466145948e6b4cd",
+          "sha1": "c0d980fef4c9be1df89d9a96799b6afe21816774",
+          "md5": "7d9da79dd8be9892a04f93399ff86ada"
+        }
+      ]
+    },
+    {
+      "name": "javadocElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "nurupdate-2.0.0-javadoc.jar",
+          "url": "nurupdate-2.0.0-javadoc.jar",
+          "size": 91137,
+          "sha512": "0b826ea9bce0723014a3dab8f40941fbc0e36f09550fdea722e305b60b40dcf2e268266a78d2c82bbc19ffd81e734a60d7c88e8b55b69d8f6c767d7e2c857c8e",
+          "sha256": "33f7c00c2aa25b206fe5c9a5246fcdcec5d08518e4fb24accbd84aa6c78d74cc",
+          "sha1": "f51772c063f817599560be43c9cb2c1402d599a9",
+          "md5": "d8dd00f80544049df352f52a95a75198"
+        }
+      ]
+    }
+  ]
+}
