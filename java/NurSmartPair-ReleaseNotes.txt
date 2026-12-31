@@ -1,0 +1,24 @@
+v1.1.0
+Changes
+ - NurSmartPair is now also available as a Maven package: com.nordicid:nursmartpair
+ - Updated NurApi to 1.13.1 and NurApiAndroid to 3.0.0
+ - Updated the BLE scanner library from 1.0.0 to 1.6.0
+ - NurApi and NurApiAndroid now come from the Nordic ID Maven repository, and are no longer in this repository
+
+Updating your app
+ - The app must use AndroidX: set android.useAndroidX=true in gradle.properties
+ - The app must use com.nordicid:nurapi-android:3.0.0. It brings NurApi and the BLE scanner library with it. The Maven package of NurSmartPair brings it.
+ - Wear OS apps that use SmartPairConnActivityWear must add com.google.android.support:wearable:2.3.0 themselves. The Maven package does not bring it.
+ - NurApiAndroid 3.0.0 no longer has the package com.nordicid.nuraccessory. If your app uses it, see the release notes of NurApiAndroid.
+ - The API of SmartPair has not changed
+
+v1.0.9
+ - Fixed a bug when Bluetooth is turned off while SmartPair is running
+
+v1.0.8
+ - The device type is read from the manufacturer specific data
+ - Updated the device pictures
+
+v1.0.7
+ - Support for Android API 33
+ - Added pictures of EXA21 and EXA81

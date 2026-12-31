@@ -1,0 +1,103 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.nordicid",
+    "module": "nursmartpair",
+    "version": "1.1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.5"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "com.nordicid",
+          "module": "nurapi-android",
+          "version": {
+            "requires": "3.0.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "nursmartpair-1.1.0.aar",
+          "url": "nursmartpair-1.1.0.aar",
+          "size": 693083,
+          "sha512": "b37fb605101dede978b4bf94b987a958e846d8b047cd0393a0f1db3470a7b0f44a6014506cb0f87570e34a70777d5f56cbdb48e0ed37ecb83ad07a9d7163039c",
+          "sha256": "7d3086f0b78494d9da01e400dd40bf8e3d43bbbdf999f744e9a62cfc9361ce1c",
+          "sha1": "637c581e170c2afe388cf721285c2a471797c198",
+          "md5": "9abf41b48ef51aa872fb315d1cda4ba4"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "no.nordicsemi.android.support.v18",
+          "module": "scanner",
+          "version": {
+            "requires": "1.6.0"
+          }
+        },
+        {
+          "group": "com.nordicid",
+          "module": "nurapi-android",
+          "version": {
+            "requires": "3.0.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "nursmartpair-1.1.0.aar",
+          "url": "nursmartpair-1.1.0.aar",
+          "size": 693083,
+          "sha512": "b37fb605101dede978b4bf94b987a958e846d8b047cd0393a0f1db3470a7b0f44a6014506cb0f87570e34a70777d5f56cbdb48e0ed37ecb83ad07a9d7163039c",
+          "sha256": "7d3086f0b78494d9da01e400dd40bf8e3d43bbbdf999f744e9a62cfc9361ce1c",
+          "sha1": "637c581e170c2afe388cf721285c2a471797c198",
+          "md5": "9abf41b48ef51aa872fb315d1cda4ba4"
+        }
+      ]
+    },
+    {
+      "name": "javadocElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "nursmartpair-1.1.0-javadoc.jar",
+          "url": "nursmartpair-1.1.0-javadoc.jar",
+          "size": 112054,
+          "sha512": "83761b674e2d0037b4c0ebfae1bcfd7ce431eb30a2fd034abf1a84aa0830a98df40982bc0fc32766271cbbf735796716ae6d4e6ddfd8acb26999b5b14d02d201",
+          "sha256": "864dad4c3f42bea216f59b5f78f11da6326c86692ff08b887b40e76c9a6a89a7",
+          "sha1": "ab74168af3d554f76ed5dc279aa5eb6c1bcb2d13",
+          "md5": "a2f8118f02a22ef4c9dfadffcc64d586"
+        }
+      ]
+    }
+  ]
+}
